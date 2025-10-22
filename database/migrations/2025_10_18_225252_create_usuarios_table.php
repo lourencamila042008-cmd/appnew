@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('usuarios', function (Blueprint $table) {
+        Schema::create('evento', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('nombre', 250);
+            $table->string('descripcion', 250);
+            $table->datetime('fecha y hora inicio');
+            $table->datetime('fecha y hora fin');
         });
     }
 
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('usuarios');
+        Schema::dropIfExists('evento');
     }
 };
